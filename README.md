@@ -1,85 +1,128 @@
 # DesignQuest
 
-DesignQuest is a working active-learning Design Thinking simulation for the scenario “Finding the right campus study space.” Learners act as a product designer: they interview simulated participants, save and classify evidence, synthesize a problem frame, compare ideas, build a block-based prototype, run deterministic usability tests, iterate, and review a learning report.
+DesignQuest is an active-learning Design Thinking simulation where learners play a product designer for a campus study-space challenge.
+
+---
 
 ## Problem
 
-Students often waste time walking between buildings and floors before finding a study space that matches their task, group size, noise tolerance, accessibility needs, and confidence in availability.
+Design thinking is taught through lectures, not practice. Students read about the process but never experience the consequence of their decisions.
 
-## Active-Learning Approach
+---
 
-The product is not a video course, article, or quiz. Each stage asks the learner to make a decision and then observe a consequence. The central rule is: every design decision should be traceable to evidence or explicitly marked as an assumption.
+## Active Learning Approach
+
+DesignQuest makes the learner produce artifacts and observe consequences. Every major decision connects to evidence or is marked as an assumption. A leading question, an unsupported assumption, or a missing prototype component will cause a credible test failure. Correct iteration produces an improved result.
+
+---
 
 ## Five Stages
 
-- Empathize: ask simulated interview questions, including open, closed, leading, solution-first, and follow-up prompts.
-- Define: cluster evidence, create insights, write a POV statement, write a HMW question, and inspect framing warnings.
-- Ideate: use seeded and custom ideas, combine concepts, compare desirability, feasibility, viability, and evidence coverage.
-- Prototype: add, remove, reorder, configure, link, and preview prototype blocks.
-- Test: run deterministic usability tests, classify findings, iterate, and compare first and second test outcomes.
+1. **Empathize** — Interview 3 simulated participants (Maya Tran, Jordan Ellis, Samira Okafor). Each question type (open, closed, leading, solution, follow-up) produces different coaching feedback. Save observations as Fact, Interpretation, or Assumption.
+2. **Define** — Group evidence into clusters, create insights, build POV and HMW statements. Framing warnings detect solution-first language, missing evidence links, and contradictory evidence.
+3. **Ideate** — 5 seeded ideas plus manual creation and combination. Evaluated by desirability, feasibility, viability. Select one idea to prototype.
+4. **Prototype** — 3-screen builder (Find a space, Compare options, Confirm fit). Add/remove/reorder components. Link evidence, mark assumptions. Quality checks detect missing accessibility, group-size, empty states.
+5. **Test** — Deterministic usability simulation. First test fails when prototype has high-severity issues. Record findings as said/did/inferred. Apply iteration. Second test succeeds when issues are resolved.
+
+---
 
 ## Evidence Chain
 
-The Evidence Chain drawer connects observations, insights, problem framing, selected idea, prototype decisions, test findings, and iterations. Status labels distinguish supported decisions, unsupported assumptions, contradictions, validation, invalidation, and items needing review.
+Traces decisions across 7 layers:
+**Observation → Insight → Problem Statement → Selected Idea → Prototype Decision → Test Finding → Iteration**
 
-## Simulation Disclosure
+Status tags: `supported`, `partial`, `unsupported`, `contradicted`, `validated`, `invalidated`, `needs-review`.
 
-Participants and usability outcomes are simulated for learning. They do not replace real research and do not validate a real campus product or market.
+---
 
-## Stack
+## Deterministic Simulation Disclosure
 
-React, TypeScript, Vite, React Router, LocalStorage, Vitest, Testing Library, Playwright, Lucide icons, and plain CSS.
+All interview responses, participant behaviors, and test outcomes are scripted educational simulations, not AI-generated or real research data. Outcomes are deterministic functions of prototype configuration and evidence state.
 
-## Install And Run
+---
+
+## Technology Stack
+
+React 18, TypeScript, Vite 8, React Router 7, Lucide React icons, Vitest, Testing Library, Playwright, plain CSS, localStorage persistence. No API keys, accounts, or paid services required.
+
+---
+
+## Installation & Setup
+
+### Installation
 
 ```bash
 npm install
-npm run dev -- --port 5173
 ```
 
-Reviewer entry point: `http://localhost:5173/`
-
-## Verification
+### Development
 
 ```bash
-npm run format
-npm run lint
-npm run test
-npm run build
-npm run test:e2e
-npm audit --omit=dev
+npm run dev
 ```
 
-Screenshot capture:
+### Test Commands
 
 ```bash
-npm run build
-npm run preview -- --port 4173
-npm run screenshots
+npm test          # 21 unit/integration tests (Vitest)
+npm run test:e2e  # 6 E2E tests across 3 viewports (Playwright)
 ```
 
-Screenshots are saved in `docs/screenshots/`.
+### Production Build
 
-## Production Build
+```bash
+npm run build     # TypeScript check + Vite production build
+npm run preview   # Serve production build locally
+```
 
-Build command: `npm run build`
+### Other Commands
 
-Output directory: `dist`
+```bash
+npm run lint       # ESLint
+npm run format     # Prettier check
+npm run screenshots # Capture walkthrough screenshots
+```
 
-Vercel SPA rewrites are configured in `vercel.json`.
+---
 
 ## Project Structure
 
-- `src/App.tsx`: routed UI and workspace screens
-- `src/state.tsx`: reducer, persistence, autosave
-- `src/engine.ts`: deterministic learning mechanics
-- `src/data.ts`: participants, questions, seeded ideas, prototype defaults
-- `src/*.test.tsx`, `src/*.test.ts`: unit and integration coverage
-- `e2e/golden-path.spec.ts`: Playwright browser golden path and nested-route checks
-- `docs/`: reviewer package and screenshot evidence
+```
+src/
+  App.tsx          # All routes and UI components (1068 lines)
+  engine.ts        # Simulation engine, scoring, consequence rules (519 lines)
+  state.tsx        # React Context state management with localStorage persistence
+  types.ts         # TypeScript interfaces and type definitions
+  data.ts          # Participants, questions, seeded ideas, default screens
+  styles.css       # Responsive CSS with print styles and reduced-motion support
+  main.tsx         # Application entry point
+  engine.test.ts   # 17 engine unit tests
+  App.test.tsx     # 4 integration tests
+e2e/
+  golden-path.spec.ts  # Full golden-path E2E test (3 viewports)
+docs/
+  reviewer-walkthrough.md
+  requirements-traceability.md
+  verification-results.md
+  final-audit-report.md
+  submission-checklist.md
+  deployment.md
+  screenshots/     # 11 walkthrough screenshots
+```
+
+---
+
+## Reviewer Entry Point
+
+Start at `/` → click "Start challenge" → "Enter workspace" → follow the 5-stage Design Thinking process. Or read `docs/reviewer-walkthrough.md` for a guided 5-7 minute demo path.
+
+---
 
 ## Known Limitations
 
-- Simulated research is educational, not real user research.
-- The prototype builder is intentionally constrained to blocks rather than a freeform design canvas.
-- External deployment was not performed from this environment.
+- Single challenge scenario (campus study space)
+- No multi-user or instructor analytics
+- No AI-powered critique (all feedback is rule-based)
+- Interview participants are scripted simulations
+- Scoring is deterministic, not adaptive
+- No cloud persistence (localStorage only)
