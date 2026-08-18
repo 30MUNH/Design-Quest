@@ -25,6 +25,7 @@ import {
 import React from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { participants, questions, stages } from './data';
+import { stageTheories } from './theoryData';
 import {
   detectPrototypeIssues,
   evidenceStatus,
@@ -354,7 +355,11 @@ function Empathize() {
   const asked = state.questionsAsked[participantId] ?? [];
 
   return (
-    <StagePage title="Empathize" action={() => dispatch({ type: 'complete', stage: 'empathize' })}>
+    <StagePage
+      title="Empathize"
+      stage="empathize"
+      action={() => dispatch({ type: 'complete', stage: 'empathize' })}
+    >
       <div className="stage-intro">
         <p>
           Interview 3 simulated student personas. Ask open-ended questions to uncover real
@@ -478,7 +483,11 @@ function Define() {
   });
 
   return (
-    <StagePage title="Define" action={() => dispatch({ type: 'complete', stage: 'define' })}>
+    <StagePage
+      title="Define"
+      stage="define"
+      action={() => dispatch({ type: 'complete', stage: 'define' })}
+    >
       <div className="stage-intro">
         <p>
           Synthesize interview observations into theme clusters, extract actionable insights, and
@@ -645,7 +654,11 @@ function Ideate() {
   const [second, setSecond] = React.useState(state.ideas[1]?.id ?? '');
 
   return (
-    <StagePage title="Ideate" action={() => dispatch({ type: 'complete', stage: 'ideate' })}>
+    <StagePage
+      title="Ideate"
+      stage="ideate"
+      action={() => dispatch({ type: 'complete', stage: 'ideate' })}
+    >
       <div className="stage-intro">
         <p>
           Brainstorm diverse ideas using lateral thinking prompts. Evaluate ideas by Desirability,
@@ -801,7 +814,11 @@ function Prototype() {
   ];
 
   return (
-    <StagePage title="Prototype" action={() => dispatch({ type: 'complete', stage: 'prototype' })}>
+    <StagePage
+      title="Prototype"
+      stage="prototype"
+      action={() => dispatch({ type: 'complete', stage: 'prototype' })}
+    >
       <div className="stage-intro">
         <p>
           Build a low-fidelity wireframe across 3 screen flows. Configure interactive UI blocks,
@@ -978,7 +995,11 @@ function Test() {
   const latest = state.testSessions[state.testSessions.length - 1];
 
   return (
-    <StagePage title="Test" action={() => dispatch({ type: 'complete', stage: 'test' })}>
+    <StagePage
+      title="Test"
+      stage="test"
+      action={() => dispatch({ type: 'complete', stage: 'test' })}
+    >
       <div className="stage-intro">
         <p>
           Simulate a real student usability test. Evaluate how the prototype performs against
@@ -1108,12 +1129,171 @@ function Test() {
   );
 }
 
+function StageKnowledgeKit({ stage }: { stage: Stage }) {
+  const [open, setOpen] = React.useState(false);
+  const [activeTab, setActiveTab] = React.useState<'guide' | 'ux' | 'ui'>('guide');
+  const theory = stageTheories[stage];
+  if (!theory) return null;
+
+  return (
+    <div className="stage-kit">
+      <button
+        className={`stage-kit__toggle ${open ? 'stage-kit__toggle--active' : ''}`}
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
+        <div className="stage-kit__toggle-title">
+          <BookOpen size={16} />
+          <span>
+            {theory.stageNumber}. {theory.titleVi} — <strong>Lý thuyết UI/UX & Hướng dẫn</strong>
+          </span>
+        </div>
+        <ChevronRight
+          size={16}
+          className={`stage-kit__arrow ${open ? 'stage-kit__arrow--rotated' : ''}`}
+        />
+      </button>
+
+      {open && (
+        <div className="stage-kit__drawer">
+          <p className="stage-kit__summary">{theory.summary}</p>
+
+          <div className="stage-kit__tabs" role="tablist">
+            <button
+              className={`stage-kit__tab ${activeTab === 'guide' ? 'active' : ''}`}
+              onClick={() => setActiveTab('guide')}
+            >
+              🎯 Hướng dẫn các bước (User Guide)
+            </button>
+            <button
+              className={`stage-kit__tab ${activeTab === 'ux' ? 'active' : ''}`}
+              onClick={() => setActiveTab('ux')}
+            >
+              🧠 Lý thuyết UX & Quy luật tâm lý
+            </button>
+            <button
+              className={`stage-kit__tab ${activeTab === 'ui' ? 'active' : ''}`}
+              onClick={() => setActiveTab('ui')}
+            >
+              🎨 UI Design Tokens & Accessibility
+            </button>
+          </div>
+
+          <div className="stage-kit__content">
+            {activeTab === 'guide' && (
+              <div className="stage-kit__pane">
+                <div className="stage-kit__goal">
+                  <strong>Mục tiêu cốt lõi:</strong> {theory.userGuide.goal}
+                </div>
+                <div className="stage-kit__split">
+                  <div>
+                    <h4>Các bước thực hiện chuẩn:</h4>
+                    <ol className="stage-kit__list">
+                      {theory.userGuide.steps.map((step, idx) => (
+                        <li key={idx}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div>
+                    <h4>Mẹo đạt điểm tối đa (Pro Tips):</h4>
+                    <ul className="stage-kit__tips">
+                      {theory.userGuide.proTips.map((tip, idx) => (
+                        <li key={idx}>💡 {tip}</li>
+                      ))}
+                    </ul>
+                    <h4>Lỗi thường gặp (Common Pitfalls):</h4>
+                    <ul className="stage-kit__mistakes">
+                      {theory.userGuide.commonMistakes.map((mistake, idx) => (
+                        <li key={idx}>⚠️ {mistake}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'ux' && (
+              <div className="stage-kit__pane">
+                <h4>Nguyên lý UX cốt lõi:</h4>
+                <ul className="stage-kit__list">
+                  {theory.uxTheory.corePrinciples.map((p, idx) => (
+                    <li key={idx}>{p}</li>
+                  ))}
+                </ul>
+
+                <h4>Quy luật & Tiêu chuẩn đánh giá (Laws & Heuristics):</h4>
+                <div className="stage-kit__laws">
+                  {theory.uxTheory.lawsAndHeuristics.map((law, idx) => (
+                    <div className="law-card" key={idx}>
+                      <div className="law-card__name">⚖️ {law.name}</div>
+                      <p className="law-card__desc">{law.description}</p>
+                      <div className="law-card__app">
+                        <strong>Ứng dụng trong bước này:</strong> {law.application}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <h4>Phương pháp luận áp dụng:</h4>
+                <div className="tag-chips">
+                  {theory.uxTheory.methodologies.map((m, idx) => (
+                    <span className="tag" key={idx}>
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'ui' && (
+              <div className="stage-kit__pane">
+                <div className="stage-kit__split">
+                  <div>
+                    <h4>UI Tokens & Trực quan hoá:</h4>
+                    <ul className="stage-kit__list">
+                      {theory.uiFrontendTheory.designTokens.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                    <h4>Mẫu thiết kế (Component Patterns):</h4>
+                    <ul className="stage-kit__list">
+                      {theory.uiFrontendTheory.componentPatterns.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Tiêu chuẩn tiếp cận (WCAG & Accessibility):</h4>
+                    <ul className="stage-kit__list">
+                      {theory.uiFrontendTheory.accessibilityRules.map((item, idx) => (
+                        <li key={idx}>♿ {item}</li>
+                      ))}
+                    </ul>
+                    <h4>Anti-patterns cần tránh:</h4>
+                    <ul className="stage-kit__mistakes">
+                      {theory.uiFrontendTheory.antiPatterns.map((item, idx) => (
+                        <li key={idx}>🚫 {item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function StagePage({
   title,
+  stage,
   children,
   action,
 }: {
   title: string;
+  stage?: Stage;
   children: React.ReactNode;
   action: () => void;
 }) {
@@ -1128,6 +1308,7 @@ function StagePage({
           <CheckCircle2 size={16} /> Mark stage complete
         </button>
       </header>
+      {stage && <StageKnowledgeKit stage={stage} />}
       {children}
     </section>
   );
@@ -1445,6 +1626,8 @@ function Score({ label, value }: { label: string; value: number }) {
 }
 
 function Docs() {
+  const [docTab, setDocTab] = React.useState<'theory' | 'guide' | 'system'>('theory');
+
   const docs = [
     [
       'Implemented',
@@ -1464,34 +1647,164 @@ function Docs() {
     ],
   ];
 
+  const systemTitles = [
+    'Product overview',
+    'Target learner',
+    'Active learning loop',
+    'Five-stage mapping',
+    'Evidence Chain',
+    'Simulation rules',
+    'Scoring rubric',
+    'State architecture',
+    'Accessibility approach',
+    'Requirements traceability',
+  ];
+
   return (
     <Shell compact>
       <section className="docs">
         <div className="badge-pill">
-          <BookOpen size={14} /> Reviewer Reference
+          <BookOpen size={14} /> Knowledge Hub & Documentation
         </div>
         <p className="eyebrow">Reviewer documentation</p>
         <h1>Mechanics, rationale, rubric, architecture, and limitations</h1>
 
-        <div className="docs-list">
+        <div className="docs-nav-tabs" role="tablist" aria-label="Documentation sections">
+          <button
+            className={`docs-nav-tab ${docTab === 'theory' ? 'active' : ''}`}
+            onClick={() => setDocTab('theory')}
+          >
+            🧠 Lý thuyết UI/UX & Frontend (5 Bước)
+          </button>
+          <button
+            className={`docs-nav-tab ${docTab === 'guide' ? 'active' : ''}`}
+            onClick={() => setDocTab('guide')}
+          >
+            📖 Hướng dẫn sử dụng chi tiết
+          </button>
+          <button
+            className={`docs-nav-tab ${docTab === 'system' ? 'active' : ''}`}
+            onClick={() => setDocTab('system')}
+          >
+            ⚙️ Kiến trúc & Rubric Reviewer
+          </button>
+        </div>
+
+        {docTab === 'theory' && (
+          <div className="docs-theory-deck">
+            {stages.map((stage) => {
+              const theory = stageTheories[stage];
+              return (
+                <article key={stage} className="tile theory-stage-card">
+                  <div className="theory-stage-card__head">
+                    <span className="badge badge--open">Giai đoạn {theory.stageNumber}</span>
+                    <h2>{theory.titleVi}</h2>
+                    <small className="eyebrow">{theory.titleEn}</small>
+                  </div>
+                  <p className="theory-stage-card__summary">{theory.summary}</p>
+
+                  <div className="stage-kit__split">
+                    <div>
+                      <h3>🧠 Nguyên lý UX & Quy luật tâm lý</h3>
+                      <ul className="stage-kit__list">
+                        {theory.uxTheory.corePrinciples.map((p, idx) => (
+                          <li key={idx}>{p}</li>
+                        ))}
+                      </ul>
+
+                      <div className="stage-kit__laws" style={{ marginTop: '0.75rem' }}>
+                        {theory.uxTheory.lawsAndHeuristics.map((law, idx) => (
+                          <div className="law-card" key={idx}>
+                            <div className="law-card__name">⚖️ {law.name}</div>
+                            <p className="law-card__desc">{law.description}</p>
+                            <div className="law-card__app">
+                              <strong>Ứng dụng:</strong> {law.application}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3>🎨 UI Design Tokens & Frontend Accessibility</h3>
+                      <ul className="stage-kit__list">
+                        {theory.uiFrontendTheory.designTokens.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+
+                      <h4 style={{ marginTop: '0.75rem' }}>Tiêu chuẩn tiếp cận (WCAG 2.2):</h4>
+                      <ul className="stage-kit__list">
+                        {theory.uiFrontendTheory.accessibilityRules.map((item, idx) => (
+                          <li key={idx}>♿ {item}</li>
+                        ))}
+                      </ul>
+
+                      <h4 style={{ marginTop: '0.75rem' }}>Anti-patterns cần tránh:</h4>
+                      <ul className="stage-kit__mistakes">
+                        {theory.uiFrontendTheory.antiPatterns.map((item, idx) => (
+                          <li key={idx}>🚫 {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {docTab === 'guide' && (
+          <div className="docs-guide-deck">
+            {stages.map((stage) => {
+              const theory = stageTheories[stage];
+              return (
+                <article key={stage} className="tile guide-stage-card">
+                  <div className="theory-stage-card__head">
+                    <span className="step-badge">Bước {theory.stageNumber}</span>
+                    <h2>{theory.titleVi}</h2>
+                  </div>
+                  <div className="stage-kit__goal" style={{ margin: '0.75rem 0' }}>
+                    <strong>Mục tiêu:</strong> {theory.userGuide.goal}
+                  </div>
+                  <div className="stage-kit__split">
+                    <div>
+                      <h3>Các bước thực hiện chuẩn:</h3>
+                      <ol className="stage-kit__list">
+                        {theory.userGuide.steps.map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div>
+                      <h3>💡 Mẹo đạt điểm cao (Pro Tips):</h3>
+                      <ul className="stage-kit__tips">
+                        {theory.userGuide.proTips.map((tip, idx) => (
+                          <li key={idx}>{tip}</li>
+                        ))}
+                      </ul>
+                      <h3 style={{ marginTop: '0.75rem' }}>⚠️ Sai lầm thường gặp:</h3>
+                      <ul className="stage-kit__mistakes">
+                        {theory.userGuide.commonMistakes.map((mistake, idx) => (
+                          <li key={idx}>{mistake}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        <div className={docTab === 'system' ? 'docs-list' : 'docs-list docs-list--hidden'}>
           {docs.map(([title, body]) => (
             <article key={title} className="doc-row">
               <h2>{title}</h2>
               <p>{body}</p>
             </article>
           ))}
-          {[
-            'Product overview',
-            'Target learner',
-            'Active learning loop',
-            'Five-stage mapping',
-            'Evidence Chain',
-            'Simulation rules',
-            'Scoring rubric',
-            'State architecture',
-            'Accessibility approach',
-            'Requirements traceability',
-          ].map((title) => (
+          {systemTitles.map((title) => (
             <article key={title} className="doc-row">
               <h2>{title}</h2>
               <p>

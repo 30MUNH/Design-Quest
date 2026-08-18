@@ -1896,12 +1896,281 @@ progress::-moz-progress-bar {
 }
 
 /* ==========================================================================
-   Reviewer Docs Page
+   Stage Knowledge Kit & UI/UX Theory Accordions
    ========================================================================== */
+
+.stage-kit {
+  margin-bottom: 1.25rem;
+}
+
+.stage-kit__toggle {
+  align-items: center;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  transition: all 120ms ease;
+  width: 100%;
+}
+
+.stage-kit__toggle:hover {
+  background: var(--yellow);
+  box-shadow: var(--shadow);
+  transform: translate(-1px, -1px);
+}
+
+.stage-kit__toggle--active {
+  background: var(--yellow);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+
+.stage-kit__toggle-title {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.stage-kit__arrow {
+  transition: transform 150ms ease;
+}
+
+.stage-kit__arrow--rotated {
+  transform: rotate(90deg);
+}
+
+.stage-kit__drawer {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-top: none;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem;
+}
+
+.stage-kit__summary {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.stage-kit__tabs {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.15rem;
+  padding: 0.35rem;
+}
+
+.stage-kit__tab {
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-xs);
+  box-shadow: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.65rem;
+}
+
+.stage-kit__tab:hover {
+  background: var(--surface);
+  box-shadow: none;
+  transform: none;
+}
+
+.stage-kit__tab.active {
+  background: var(--ink);
+  box-shadow: var(--shadow-sm);
+  color: white;
+}
+
+.stage-kit__pane {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.stage-kit__goal {
+  background: var(--yellow);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+.stage-kit__split {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.stage-kit__list,
+.stage-kit__tips,
+.stage-kit__mistakes {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0 0;
+  padding-left: 1.25rem;
+}
+
+.stage-kit__tips,
+.stage-kit__mistakes {
+  list-style: none;
+  padding-left: 0;
+}
+
+.stage-kit__tips li {
+  background: var(--green);
+  border: 1px solid var(--green-dark);
+  border-radius: var(--radius-xs);
+  color: var(--green-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+}
+
+.stage-kit__mistakes li {
+  background: var(--coral);
+  border: 1px solid var(--coral-dark);
+  border-radius: var(--radius-xs);
+  color: var(--coral-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+}
+
+.stage-kit__laws {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.law-card {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem;
+}
+
+.law-card__name {
+  color: var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.law-card__desc {
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 0;
+}
+
+.law-card__app {
+  border-top: 1px solid var(--line-light);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+  padding-top: 0.3rem;
+}
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+   Reviewer Docs Page & Tabs
+   ========================================================================== */
+
+.docs-nav-tabs {
+  background: var(--surface-alt);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  padding: 0.45rem;
+}
+
+.docs-nav-tab {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-sm);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.85rem;
+}
+
+.docs-nav-tab.active {
+  background: var(--yellow);
+  box-shadow: var(--shadow);
+  transform: translate(-1px, -1px);
+}
+
+.docs-theory-deck,
+.docs-guide-deck {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.theory-stage-card,
+.guide-stage-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.theory-stage-card__head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.theory-stage-card__head h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+
+.theory-stage-card__summary {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
 
 .docs-list {
   display: grid;
   gap: 0.85rem;
+}
+
+.docs-list--hidden {
+  display: none;
 }
 
 .doc-row {
