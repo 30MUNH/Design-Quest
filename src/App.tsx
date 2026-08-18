@@ -130,50 +130,58 @@ function Shell({ children, compact = false }: { children: React.ReactNode; compa
   return (
     <div className={compact ? 'app app--compact' : 'app'}>
       <aside className="sidebar">
-        <NavLink to="/" className="brand">
-          <Sparkles size={20} />
-          <span>DesignQuest</span>
-        </NavLink>
-        <p className="challenge-name">{state.challenge}</p>
-        <nav aria-label="Design thinking stages">
-          {stages.map((stage) => {
-            const Icon = stageMeta[stage].icon;
-            return (
-              <NavLink key={stage} to={stageMeta[stage].route} className="stage-link">
-                <Icon size={17} />
-                <span>{stageMeta[stage].label}</span>
-                {state.completedStages.includes(stage) && <small>done</small>}
+        <div className="sidebar__top">
+          <NavLink to="/" className="brand">
+            <Sparkles size={20} />
+            <span>DesignQuest</span>
+          </NavLink>
+          <p className="challenge-name">{state.challenge}</p>
+          <nav aria-label="Design thinking stages">
+            {stages.map((stage) => {
+              const Icon = stageMeta[stage].icon;
+              return (
+                <NavLink key={stage} to={stageMeta[stage].route} className="stage-link">
+                  <Icon size={17} />
+                  <span>{stageMeta[stage].label}</span>
+                  {state.completedStages.includes(stage) && <small>done</small>}
+                </NavLink>
+              );
+            })}
+          </nav>
+          <div className="meters" aria-label="Progress summary">
+            <label>Overall progress</label>
+            <progress value={progress} max={100} />
+            <span>{progress}%</span>
+            <span>{state.evidence.length} evidence</span>
+            <span>{assumptions} assumptions</span>
+          </div>
+          <div className="sidebar__actions">
+            <button className="button button--ghost" onClick={() => setChainOpen(true)}>
+              Evidence Chain <GitBranch size={17} />
+            </button>
+            <div className="sidebar__row">
+              <NavLink className="button button--ghost" to="/report">
+                Report
               </NavLink>
-            );
-          })}
-        </nav>
-        <div className="meters" aria-label="Progress summary">
-          <label>Overall progress</label>
-          <progress value={progress} max={100} />
-          <span>{progress}%</span>
-          <span>{state.evidence.length} evidence</span>
-          <span>{assumptions} assumptions</span>
+              <NavLink className="button button--ghost" to="/docs">
+                Reviewer docs
+              </NavLink>
+            </div>
+          </div>
         </div>
-        <button className="button button--ghost" onClick={() => setChainOpen(true)}>
-          Evidence Chain <GitBranch size={17} />
-        </button>
-        <NavLink className="button button--ghost" to="/report">
-          Report
-        </NavLink>
-        <NavLink className="button button--ghost" to="/docs">
-          Reviewer docs
-        </NavLink>
-        <button
-          className="button button--danger"
-          onClick={() =>
-            window.confirm('Reset DesignQuest progress?') && dispatch({ type: 'reset' })
-          }
-        >
-          Restart <RefreshCw size={17} />
-        </button>
-        <span role="status" className="save-state">
-          {saved ? 'Saved locally' : 'Saving...'}
-        </span>
+        <div className="sidebar__footer">
+          <button
+            className="button button--danger"
+            onClick={() =>
+              window.confirm('Reset DesignQuest progress?') && dispatch({ type: 'reset' })
+            }
+          >
+            Restart <RefreshCw size={17} />
+          </button>
+          <span role="status" className="save-state">
+            {saved ? 'Saved locally' : 'Saving...'}
+          </span>
+        </div>
       </aside>
       <main className="workspace">{children}</main>
       <Coach />

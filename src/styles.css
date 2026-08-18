@@ -267,7 +267,74 @@ p {
 .coach {
   background: var(--surface);
   border-right: 2px solid var(--ink);
+  box-sizing: border-box;
   padding: 1.25rem 1rem;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: space-between;
+  min-height: 100dvh;
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.sidebar__actions > .button {
+  justify-content: center;
+  width: 100%;
+}
+
+.sidebar__row {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+.sidebar__row .button {
+  font-size: 0.85rem;
+  justify-content: center;
+  padding: 0.5rem 0.4rem;
+  width: 100%;
+}
+
+.sidebar__footer {
+  align-items: center;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.sidebar__footer .button {
+  flex: 1;
+  justify-content: center;
+}
+
+.sidebar__footer .save-state {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 0;
+  padding: 0.4rem 0.6rem;
+  white-space: nowrap;
 }
 
 .coach {
@@ -926,7 +993,10 @@ progress::-moz-progress-bar {
   .sidebar,
   .coach {
     border: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    height: auto;
+    min-height: auto;
   }
 }
 
