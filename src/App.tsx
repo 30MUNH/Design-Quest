@@ -1145,7 +1145,7 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
         <div className="stage-kit__toggle-title">
           <BookOpen size={16} />
           <span>
-            {theory.stageNumber}. {theory.titleVi} — <strong>Lý thuyết UI/UX & Hướng dẫn</strong>
+            {theory.stageNumber}. {theory.title} — <strong>UI/UX Theory & User Guide</strong>
           </span>
         </div>
         <ChevronRight
@@ -1163,13 +1163,13 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
               className={`stage-kit__tab ${activeTab === 'guide' ? 'active' : ''}`}
               onClick={() => setActiveTab('guide')}
             >
-              🎯 Hướng dẫn các bước (User Guide)
+              🎯 Step-by-Step User Guide
             </button>
             <button
               className={`stage-kit__tab ${activeTab === 'ux' ? 'active' : ''}`}
               onClick={() => setActiveTab('ux')}
             >
-              🧠 Lý thuyết UX & Quy luật tâm lý
+              🧠 UX Principles & Cognitive Laws
             </button>
             <button
               className={`stage-kit__tab ${activeTab === 'ui' ? 'active' : ''}`}
@@ -1183,11 +1183,11 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
             {activeTab === 'guide' && (
               <div className="stage-kit__pane">
                 <div className="stage-kit__goal">
-                  <strong>Mục tiêu cốt lõi:</strong> {theory.userGuide.goal}
+                  <strong>Core Objective:</strong> {theory.userGuide.goal}
                 </div>
                 <div className="stage-kit__split">
                   <div>
-                    <h4>Các bước thực hiện chuẩn:</h4>
+                    <h4>Standard Execution Steps:</h4>
                     <ol className="stage-kit__list">
                       {theory.userGuide.steps.map((step, idx) => (
                         <li key={idx}>{step}</li>
@@ -1195,13 +1195,13 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
                     </ol>
                   </div>
                   <div>
-                    <h4>Mẹo đạt điểm tối đa (Pro Tips):</h4>
+                    <h4>Pro Tips (Maximize Score):</h4>
                     <ul className="stage-kit__tips">
                       {theory.userGuide.proTips.map((tip, idx) => (
                         <li key={idx}>💡 {tip}</li>
                       ))}
                     </ul>
-                    <h4>Lỗi thường gặp (Common Pitfalls):</h4>
+                    <h4>Common Pitfalls to Avoid:</h4>
                     <ul className="stage-kit__mistakes">
                       {theory.userGuide.commonMistakes.map((mistake, idx) => (
                         <li key={idx}>⚠️ {mistake}</li>
@@ -1214,27 +1214,27 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
 
             {activeTab === 'ux' && (
               <div className="stage-kit__pane">
-                <h4>Nguyên lý UX cốt lõi:</h4>
+                <h4>Core UX Principles:</h4>
                 <ul className="stage-kit__list">
                   {theory.uxTheory.corePrinciples.map((p, idx) => (
                     <li key={idx}>{p}</li>
                   ))}
                 </ul>
 
-                <h4>Quy luật & Tiêu chuẩn đánh giá (Laws & Heuristics):</h4>
+                <h4>Laws & Usability Heuristics:</h4>
                 <div className="stage-kit__laws">
                   {theory.uxTheory.lawsAndHeuristics.map((law, idx) => (
                     <div className="law-card" key={idx}>
                       <div className="law-card__name">⚖️ {law.name}</div>
                       <p className="law-card__desc">{law.description}</p>
                       <div className="law-card__app">
-                        <strong>Ứng dụng trong bước này:</strong> {law.application}
+                        <strong>Application in this stage:</strong> {law.application}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <h4>Phương pháp luận áp dụng:</h4>
+                <h4>Applied Methodologies:</h4>
                 <div className="tag-chips">
                   {theory.uxTheory.methodologies.map((m, idx) => (
                     <span className="tag" key={idx}>
@@ -1249,13 +1249,13 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
               <div className="stage-kit__pane">
                 <div className="stage-kit__split">
                   <div>
-                    <h4>UI Tokens & Trực quan hoá:</h4>
+                    <h4>UI Tokens & Visual Hierarchy:</h4>
                     <ul className="stage-kit__list">
                       {theory.uiFrontendTheory.designTokens.map((item, idx) => (
                         <li key={idx}>{item}</li>
                       ))}
                     </ul>
-                    <h4>Mẫu thiết kế (Component Patterns):</h4>
+                    <h4>Component Patterns:</h4>
                     <ul className="stage-kit__list">
                       {theory.uiFrontendTheory.componentPatterns.map((item, idx) => (
                         <li key={idx}>{item}</li>
@@ -1263,13 +1263,13 @@ function StageKnowledgeKit({ stage }: { stage: Stage }) {
                     </ul>
                   </div>
                   <div>
-                    <h4>Tiêu chuẩn tiếp cận (WCAG & Accessibility):</h4>
+                    <h4>Accessibility Standards (WCAG 2.2):</h4>
                     <ul className="stage-kit__list">
                       {theory.uiFrontendTheory.accessibilityRules.map((item, idx) => (
                         <li key={idx}>♿ {item}</li>
                       ))}
                     </ul>
-                    <h4>Anti-patterns cần tránh:</h4>
+                    <h4>Anti-Patterns to Avoid:</h4>
                     <ul className="stage-kit__mistakes">
                       {theory.uiFrontendTheory.antiPatterns.map((item, idx) => (
                         <li key={idx}>🚫 {item}</li>
@@ -1339,19 +1339,19 @@ function EvidenceBoard() {
               <div className="evidence-card__select">
                 <label>Classification:</label>
                 <select
-                  value={item.type}
                   aria-label={`Classification for ${item.text}`}
+                  value={item.type}
                   onChange={(event) =>
                     dispatch({
                       type: 'classify',
                       evidenceId: item.id,
-                      evidenceType: event.target.value as never,
+                      evidenceType: event.target.value as 'Fact' | 'Interpretation' | 'Assumption',
                     })
                   }
                 >
-                  <option>Fact</option>
-                  <option>Interpretation</option>
-                  <option>Assumption</option>
+                  <option value="Fact">Fact</option>
+                  <option value="Interpretation">Interpretation</option>
+                  <option value="Assumption">Assumption</option>
                 </select>
               </div>
             </article>
@@ -1372,21 +1372,22 @@ function EvidenceSelector({
   const { state } = useSession();
   return (
     <fieldset className="selector">
-      <legend>Link evidence</legend>
-      {state.evidence.length === 0 ? (
-        <p className="empty">No evidence cards saved yet. Complete Empathize interviews first.</p>
-      ) : (
-        state.evidence.map((item) => (
-          <label key={item.id} className="selector-item">
-            <input
-              type="checkbox"
-              checked={selected.includes(item.id)}
-              onChange={() => onToggle(item.id)}
-            />
-            <span>{short(item.text)}</span>
-          </label>
-        ))
+      <legend>Linked evidence</legend>
+      {state.evidence.length === 0 && (
+        <p className="empty">No evidence collected yet. Visit Empathize first.</p>
       )}
+      {state.evidence.map((item) => (
+        <label className="selector-item" key={item.id}>
+          <input
+            type="checkbox"
+            checked={selected.includes(item.id)}
+            onChange={() => onToggle(item.id)}
+          />
+          <span>
+            [{item.type}] {item.text}
+          </span>
+        </label>
+      ))}
     </fieldset>
   );
 }
@@ -1541,48 +1542,48 @@ function Report() {
     <Shell compact>
       <section className="report">
         <div className="badge-pill">
-          <Award size={14} /> Evaluation Summary
+          <Award size={14} /> Evaluation Certificate
         </div>
-        <p className="eyebrow">Learning report</p>
         <div className="report-hero">
+          <p className="eyebrow">Learning report</p>
           <h1>{score.overall}% overall learning score</h1>
           <p className="report-hero__subtitle">
-            Evaluated on research quality, evidence-to-decision alignment, ideation breadth,
-            prototype fidelity, and response to testing feedback.
+            Comprehensive evaluation of research rigor, problem synthesis, solution exploration,
+            wireframe integrity, and iterative usability testing.
           </p>
         </div>
 
-        <div className="rubric">
-          <Score label="Research and interview quality" value={score.interviewQuality} />
-          <Score label="Evidence-to-decision alignment" value={score.alignment} />
-          <Score label="Divergent ideation" value={score.ideation} />
-          <Score label="Prototype testability" value={score.prototype} />
-          <Score label="Response to feedback and iteration" value={score.response} />
-        </div>
+        <section className="tile">
+          <h2>Learning rubric</h2>
+          <div className="rubric">
+            <Score label="Research and interview quality" value={score.interviewQuality} />
+            <Score label="Evidence-to-decision alignment" value={score.alignment} />
+            <Score label="Divergent ideation" value={score.ideation} />
+            <Score label="Prototype testability" value={score.prototype} />
+            <Score label="Response to feedback and iteration" value={score.response} />
+          </div>
+        </section>
 
         <div className="report-feedback-cards">
           <article className="report-feedback-card report-feedback-card--good">
             <div className="section-head">
               <CheckCircle2 size={18} />
-              <h3>Strongest Behavior</h3>
+              <h3>Demonstrated Strength</h3>
             </div>
             <p>
-              Strongest behavior:{' '}
               {state.evidence.length >= 5
-                ? 'You collected enough evidence to compare patterns.'
-                : 'You started creating traceable observations.'}
+                ? 'You collected enough evidence to compare patterns across student personas.'
+                : 'You started creating traceable empirical observations.'}
             </p>
           </article>
-
           <article className="report-feedback-card report-feedback-card--opportunity">
             <div className="section-head">
-              <AlertTriangle size={18} />
-              <h3>Learning Opportunity</h3>
+              <AlertCircle size={18} />
+              <h3>Growth Opportunity</h3>
             </div>
             <p>
-              Learning opportunity:{' '}
               {validateProblemStatement(state)[0] ??
-                'Keep testing assumptions beyond this simulated scenario.'}
+                'Keep testing unvalidated assumptions with iterative usability trials.'}
             </p>
           </article>
         </div>
@@ -1594,13 +1595,8 @@ function Report() {
           </div>
           <p>
             First test versus latest test:{' '}
-            {first
-              ? `${first.completed ? 'completed' : 'failed'} in ${first.time} minutes`
-              : 'not run'}{' '}
-            to{' '}
-            {latest
-              ? `${latest.completed ? 'completed' : 'failed'} in ${latest.time} minutes`
-              : 'not run'}
+            {first ? `${first.completed ? 'completed' : 'failed'} in ${first.time}s` : 'not run'} to{' '}
+            {latest ? `${latest.completed ? 'completed' : 'failed'} in ${latest.time}s` : 'not run'}
             .
           </p>
         </article>
@@ -1674,19 +1670,19 @@ function Docs() {
             className={`docs-nav-tab ${docTab === 'theory' ? 'active' : ''}`}
             onClick={() => setDocTab('theory')}
           >
-            🧠 Lý thuyết UI/UX & Frontend (5 Bước)
+            🧠 UI/UX & Frontend Theory (5 Stages)
           </button>
           <button
             className={`docs-nav-tab ${docTab === 'guide' ? 'active' : ''}`}
             onClick={() => setDocTab('guide')}
           >
-            📖 Hướng dẫn sử dụng chi tiết
+            📖 Step-by-Step User Guide
           </button>
           <button
             className={`docs-nav-tab ${docTab === 'system' ? 'active' : ''}`}
             onClick={() => setDocTab('system')}
           >
-            ⚙️ Kiến trúc & Rubric Reviewer
+            ⚙️ Architecture & Reviewer Rubric
           </button>
         </div>
 
@@ -1697,15 +1693,14 @@ function Docs() {
               return (
                 <article key={stage} className="tile theory-stage-card">
                   <div className="theory-stage-card__head">
-                    <span className="badge badge--open">Giai đoạn {theory.stageNumber}</span>
-                    <h2>{theory.titleVi}</h2>
-                    <small className="eyebrow">{theory.titleEn}</small>
+                    <span className="badge badge--open">Stage {theory.stageNumber}</span>
+                    <h2>{theory.title}</h2>
                   </div>
                   <p className="theory-stage-card__summary">{theory.summary}</p>
 
                   <div className="stage-kit__split">
                     <div>
-                      <h3>🧠 Nguyên lý UX & Quy luật tâm lý</h3>
+                      <h3>🧠 UX Principles & Cognitive Laws</h3>
                       <ul className="stage-kit__list">
                         {theory.uxTheory.corePrinciples.map((p, idx) => (
                           <li key={idx}>{p}</li>
@@ -1718,7 +1713,7 @@ function Docs() {
                             <div className="law-card__name">⚖️ {law.name}</div>
                             <p className="law-card__desc">{law.description}</p>
                             <div className="law-card__app">
-                              <strong>Ứng dụng:</strong> {law.application}
+                              <strong>Application:</strong> {law.application}
                             </div>
                           </div>
                         ))}
@@ -1733,14 +1728,14 @@ function Docs() {
                         ))}
                       </ul>
 
-                      <h4 style={{ marginTop: '0.75rem' }}>Tiêu chuẩn tiếp cận (WCAG 2.2):</h4>
+                      <h4 style={{ marginTop: '0.75rem' }}>Accessibility Standards (WCAG 2.2):</h4>
                       <ul className="stage-kit__list">
                         {theory.uiFrontendTheory.accessibilityRules.map((item, idx) => (
                           <li key={idx}>♿ {item}</li>
                         ))}
                       </ul>
 
-                      <h4 style={{ marginTop: '0.75rem' }}>Anti-patterns cần tránh:</h4>
+                      <h4 style={{ marginTop: '0.75rem' }}>Anti-Patterns to Avoid:</h4>
                       <ul className="stage-kit__mistakes">
                         {theory.uiFrontendTheory.antiPatterns.map((item, idx) => (
                           <li key={idx}>🚫 {item}</li>
@@ -1761,15 +1756,15 @@ function Docs() {
               return (
                 <article key={stage} className="tile guide-stage-card">
                   <div className="theory-stage-card__head">
-                    <span className="step-badge">Bước {theory.stageNumber}</span>
-                    <h2>{theory.titleVi}</h2>
+                    <span className="step-badge">Step {theory.stageNumber}</span>
+                    <h2>{theory.title}</h2>
                   </div>
                   <div className="stage-kit__goal" style={{ margin: '0.75rem 0' }}>
-                    <strong>Mục tiêu:</strong> {theory.userGuide.goal}
+                    <strong>Objective:</strong> {theory.userGuide.goal}
                   </div>
                   <div className="stage-kit__split">
                     <div>
-                      <h3>Các bước thực hiện chuẩn:</h3>
+                      <h3>Standard Execution Steps:</h3>
                       <ol className="stage-kit__list">
                         {theory.userGuide.steps.map((step, idx) => (
                           <li key={idx}>{step}</li>
@@ -1777,13 +1772,13 @@ function Docs() {
                       </ol>
                     </div>
                     <div>
-                      <h3>💡 Mẹo đạt điểm cao (Pro Tips):</h3>
+                      <h3>💡 Pro Tips (High Performance):</h3>
                       <ul className="stage-kit__tips">
                         {theory.userGuide.proTips.map((tip, idx) => (
                           <li key={idx}>{tip}</li>
                         ))}
                       </ul>
-                      <h3 style={{ marginTop: '0.75rem' }}>⚠️ Sai lầm thường gặp:</h3>
+                      <h3 style={{ marginTop: '0.75rem' }}>⚠️ Common Pitfalls:</h3>
                       <ul className="stage-kit__mistakes">
                         {theory.userGuide.commonMistakes.map((mistake, idx) => (
                           <li key={idx}>{mistake}</li>
