@@ -1,0 +1,15 @@
+# Requirements Traceability
+
+| Requirement            | Implemented feature                                                                     | Route                   | Source                                        | Verification                     | Status      |
+| ---------------------- | --------------------------------------------------------------------------------------- | ----------------------- | --------------------------------------------- | -------------------------------- | ----------- |
+| Empathize              | Simulated participant interviews, question quality, evidence saving, transcript         | `/workspace/empathize`  | `src/App.tsx`, `src/data.ts`, `src/engine.ts` | Vitest, Playwright golden path   | Implemented |
+| Define                 | Cluster assignment, insight creation, POV/HMW builders, framing feedback                | `/workspace/define`     | `src/App.tsx`, `src/engine.ts`                | Vitest, Playwright golden path   | Implemented |
+| Ideate                 | Seeded/manual ideas, combination, criteria display, selected idea                       | `/workspace/ideate`     | `src/App.tsx`, `src/data.ts`, `src/engine.ts` | Vitest, Playwright golden path   | Implemented |
+| Prototype              | Block builder, add/remove/reorder/configure, evidence links, assumptions, preview       | `/workspace/prototype`  | `src/App.tsx`, `src/engine.ts`                | Vitest, Playwright golden path   | Implemented |
+| Test                   | Deterministic simulated usability test, actions, comments, findings, iteration          | `/workspace/test`       | `src/App.tsx`, `src/engine.ts`                | Vitest, Playwright golden path   | Implemented |
+| Active decision-making | Learners choose questions, classifications, clusters, ideas, prototype blocks, findings | All workspace routes    | `src/App.tsx`                                 | Playwright golden path           | Implemented |
+| Problem solving        | Choices carry into later stages and affect testing                                      | Define, Prototype, Test | `src/engine.ts`                               | Unit tests for consequence rules | Implemented |
+| Contextual feedback    | Design Coach and stage feedback react to decisions                                      | Workspace shell         | `src/App.tsx`, `src/engine.ts`                | Vitest and browser verification  | Implemented |
+| Learning from mistakes | Leading questions and missing prototype features become risks and failures              | Empathize, Test         | `src/engine.ts`                               | Unit and E2E tests               | Implemented |
+| Iteration              | Applying targeted iteration adds missing blocks and improves second test                | `/workspace/test`       | `src/engine.ts`                               | Unit and E2E tests               | Implemented |
+| Final reflection       | Report explains score categories and first/latest test comparison                       | `/report`               | `src/App.tsx`, `src/engine.ts`                | Route and E2E checks             | Implemented |

@@ -1,0 +1,21 @@
+# Submission Checklist
+
+- [x] Working app opens at `/`
+- [x] Campus challenge starts from `/challenge`
+- [x] Five stage routes are implemented
+- [x] Research mistake can be made and observed
+- [x] Evidence and assumptions can be saved and classified
+- [x] Transcript can be opened and closed
+- [x] Evidence Chain shows traceability
+- [x] Define stage supports clustering, insight, POV, HMW, and feedback
+- [x] Ideate stage supports seeded ideas, custom ideas, combination, criteria, and selection
+- [x] Prototype stage supports block add/remove/reorder/configure, evidence links, assumptions, warnings, and preview
+- [x] Test stage supports failed first test, finding classification, iteration, and improved second test
+- [x] Report reflects current session state
+- [x] Docs route explains implementation, simulation, and future work
+- [x] LocalStorage persistence and reset behavior are tested
+- [x] Production build passes
+- [x] Production preview E2E passes
+- [x] Vercel static deployment config exists
+- [x] Reviewer documentation exists
+- [x] Screenshot capture script exists
